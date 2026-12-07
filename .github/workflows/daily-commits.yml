@@ -1,0 +1,86 @@
+name: Daily add-remove commits
+
+'on':
+  schedule:
+    - cron: '0 15 * * *' # 8:30 pm IST (UTC+05:30)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jr-daily-commits
+  cancel-in-progress: false
+
+jobs:
+  commit-pairs:
+    if: github.repository == 'Anay1-Singh/Weather-Data-Visualizer' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Push five add-remove pairs to the dedicated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch='jr/daily-commits'
+          marker='jr-daily-commit.txt'
+          day="$(TZ=Asia/Kolkata date +%F)"
+
+          remote_branch="$(git ls-remote --heads origin "refs/heads/$branch")"
+          if [[ -n "$remote_branch" ]]; then
+            git fetch --no-tags origin "refs/heads/$branch"
+            git switch --detach FETCH_HEAD
+            last_subject="$(git log -1 --format=%s)"
+            if [[ ! "$last_subject" =~ ^Daily\ marker\ [0-9]{4}-[0-9]{2}-[0-9]{2}\ remove\ 5/5$ ]]; then
+              echo 'The destination branch has unexpected history; nothing was pushed.' >&2
+              exit 1
+            fi
+          else
+            git switch --detach HEAD
+          fi
+
+          git diff --quiet
+          git diff --cached --quiet
+          if [[ -e "$marker" || -L "$marker" ]] || git ls-files --error-unmatch -- "$marker" >/dev/null 2>&1; then
+            echo 'The marker already exists; nothing was pushed.' >&2
+            exit 1
+          fi
+
+          existing="$(git log --format=%s --fixed-strings --grep="Daily marker $day ")"
+          if [[ -n "$existing" ]]; then
+            expected="$(for pair in 5 4 3 2 1; do
+              printf 'Daily marker %s remove %s/5\nDaily marker %s add %s/5\n' "$day" "$pair" "$day" "$pair"
+            done)"
+            if [[ "$existing" == "$expected" ]]; then
+              echo "All ten commits for $day already exist; nothing to do."
+              exit 0
+            fi
+            echo 'Unexpected same-day history; nothing was pushed.' >&2
+            exit 1
+          fi
+
+          start="$(git rev-parse HEAD)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          for pair in 1 2 3 4 5; do
+            printf 'Temporary marker: %s, pair %s of 5\n' "$day" "$pair" > "$marker"
+            git add -- "$marker"
+            git commit -m "Daily marker $day add $pair/5" -- "$marker"
+            git rm -- "$marker"
+            git commit -m "Daily marker $day remove $pair/5" -- "$marker"
+          done
+
+          test "$(git rev-list --count "$start..HEAD")" -eq 10
+          test "$(git rev-parse "$start^{tree}")" = "$(git rev-parse 'HEAD^{tree}')"
+          git push origin "HEAD:refs/heads/$branch"
+          expected_head="$(git rev-parse HEAD)"
+          published="$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)"
+          test "$published" = "$expected_head"
+          echo "Published ten commits for $day; final tree unchanged."
