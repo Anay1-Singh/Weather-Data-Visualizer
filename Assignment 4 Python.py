@@ -50,6 +50,8 @@ df = df.dropna()
 
 # Sort by date
 df = df.sort_values(by="date")
+if df.empty:
+    raise SystemExit("No valid weather observations remain after cleaning.")
 
 print("\nAfter cleaning:")
 print(df.head())
