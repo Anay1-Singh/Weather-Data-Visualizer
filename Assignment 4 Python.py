@@ -1,16 +1,21 @@
 # weather_lab.py
 # Weather Data Visualizer - Basic Version (No config changes needed)
 
+import argparse
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# This script expects a file named 'weather.csv' in the same folder
-# with columns: date, temp, rain, humidity
+parser = argparse.ArgumentParser(description="Summarize daily weather observations.")
+parser.add_argument("--input", type=Path, default=Path("weather.csv"),
+                    help="weather CSV to read (default: weather.csv)")
+args = parser.parse_args()
 
 # ---------- Task 1: Load Data ----------
 print("=== Task 1: Data Loading ===")
-df = pd.read_csv("weather.csv")
+df = pd.read_csv(args.input)
 required_columns = ["date", "temp", "rain", "humidity"]
 missing_columns = [name for name in required_columns if name not in df.columns]
 if missing_columns:

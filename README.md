@@ -12,7 +12,7 @@ python -m pip install -r requirements.txt
 
 The script uses the legacy `M` and `Y` resampling aliases, so use pandas 2.x.
 
-Create a file named `weather.csv` in the repository folder. The required columns are `date`, `temp`, `rain`, and `humidity`. Use ISO dates and plain numbers. For a quick test, copy [the synthetic sample](weather.example.csv) to `weather.csv`.
+Create a file named `weather.csv` in the repository folder. The required columns are `date`, `temp`, `rain`, and `humidity`. Use ISO dates and plain numbers. For a quick test, use the [synthetic sample](weather.example.csv) directly with `--input weather.example.csv`.
 
 From that same folder, run:
 
