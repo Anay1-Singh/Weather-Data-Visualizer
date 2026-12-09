@@ -10,7 +10,7 @@ Use Python 3.10–3.13. From the repository folder, install the dependencies:
 python -m pip install -r requirements.txt
 ```
 
-The script uses the legacy `M` and `Y` resampling aliases, so use pandas 2.x.
+Use pandas 2.2 or 3.x (pip selects a version compatible with your Python).
 
 Create a file named `weather.csv` in the repository folder. The required columns are `date`, `temp`, `rain`, and `humidity`. Use ISO dates and plain numbers. For a quick test, use the [synthetic sample](weather.example.csv) directly with `--input weather.example.csv`.
 

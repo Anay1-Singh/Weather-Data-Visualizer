@@ -66,7 +66,7 @@ print("\nDaily mean temperature (first 5):")
 print(daily_mean_temp.head())
 
 # Monthly stats
-monthly_stats = df.resample("M").agg({
+monthly_stats = df.resample("ME").agg({
     "temp": ["mean", "min", "max", "std"],
     "rain": ["sum", "mean"],
     "humidity": ["mean"]
@@ -75,7 +75,7 @@ print("\nMonthly stats (first 5):")
 print(monthly_stats.head())
 
 # Yearly stats
-yearly_stats = df.resample("Y").agg({
+yearly_stats = df.resample("YE").agg({
     "temp": ["mean", "min", "max", "std"],
     "rain": ["sum", "mean"],
     "humidity": ["mean"]
