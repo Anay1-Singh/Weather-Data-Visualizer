@@ -31,4 +31,9 @@ On Windows, you can replace `python` with `py` if needed. The script drops rows 
 - `weather_cleaned.csv`: cleaned data with month and season columns
 - `weather_report.txt`: summary tables and prompts to interpret the results
 
-The script writes these files to the folder you run it from and replaces previous outputs with the same names. With the sample above, the monthly rainfall totals are **1.2** for January and **3.6** for February.
+By default, the script writes to the current folder. Pass `--output-dir` to keep generated files separate. The script replaces outputs with the same names. For example:
+
+```sh
+python "Assignment 4 Python.py" --input weather.example.csv --output-dir demo-output
+```
+ With the sample above, the monthly rainfall totals are **1.2** for January and **3.6** for February.

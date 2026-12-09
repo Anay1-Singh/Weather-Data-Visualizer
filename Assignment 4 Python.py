@@ -11,6 +11,8 @@ import matplotlib.pyplot as plt
 parser = argparse.ArgumentParser(description="Summarize daily weather observations.")
 parser.add_argument("--input", type=Path, default=Path("weather.csv"),
                     help="weather CSV to read (default: weather.csv)")
+parser.add_argument("--output-dir", type=Path, default=Path("."),
+                    help="folder for charts and reports (default: current directory)")
 args = parser.parse_args()
 
 # ---------- Task 1: Load Data ----------
@@ -81,6 +83,10 @@ yearly_stats = df.resample("Y").agg({
 print("\nYearly stats:")
 print(yearly_stats)
 
+if args.input.resolve() == (args.output_dir / "weather_cleaned.csv").resolve():
+    parser.error("choose an output directory that will not overwrite the input CSV")
+args.output_dir.mkdir(parents=True, exist_ok=True)
+
 # ---------- Task 4: Visualization ----------
 print("\n=== Task 4: Visualization (PNG files will be saved) ===")
 
@@ -91,7 +97,7 @@ plt.title("Daily Temperature")
 plt.xlabel("Date")
 plt.ylabel("Temperature")
 plt.tight_layout()
-plt.savefig("daily_temperature.png")
+plt.savefig(args.output_dir / "daily_temperature.png")
 
 # 2. Bar chart – monthly rainfall totals
 monthly_rain_sum = monthly_stats["rain"]["sum"]
@@ -102,7 +108,7 @@ plt.xlabel("Month")
 plt.ylabel("Rainfall")
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig("monthly_rainfall.png")
+plt.savefig(args.output_dir / "monthly_rainfall.png")
 
 # 3. Scatter – humidity vs temperature
 plt.figure()
@@ -111,7 +117,7 @@ plt.title("Humidity vs Temperature")
 plt.xlabel("Temperature")
 plt.ylabel("Humidity")
 plt.tight_layout()
-plt.savefig("humidity_vs_temperature.png")
+plt.savefig(args.output_dir / "humidity_vs_temperature.png")
 
 # 4. Combined figure – temp line + monthly rain bar
 fig, axes = plt.subplots(2, 1)
@@ -127,7 +133,7 @@ for label in axes[1].get_xticklabels():
     label.set_rotation(45)
 
 plt.tight_layout()
-plt.savefig("combined_temp_rain.png")
+plt.savefig(args.output_dir / "combined_temp_rain.png")
 
 # ---------- Task 5: Grouping & Aggregation ----------
 print("\n=== Task 5: Grouping & Aggregation ===")
@@ -169,11 +175,11 @@ print(season_group)
 print("\n=== Task 6: Export & Report ===")
 
 # Export cleaned data
-df.to_csv("weather_cleaned.csv")
+df.to_csv(args.output_dir / "weather_cleaned.csv")
 print("Cleaned data saved to weather_cleaned.csv")
 
 # Write simple text report
-with open("weather_report.txt", "w") as f:
+with (args.output_dir / "weather_report.txt").open("w", encoding="utf-8") as f:
     f.write("Weather Data Report\n")
     f.write("===================\n\n")
     f.write("Total records after cleaning: " + str(len(df)) + "\n\n")
@@ -197,4 +203,5 @@ with open("weather_report.txt", "w") as f:
 
 print("Report saved to weather_report.txt")
 print("All plots saved as PNG files: daily_temperature.png, monthly_rainfall.png, humidity_vs_temperature.png, combined_temp_rain.png")
+print(f"Output folder: {args.output_dir.resolve()}")
 print("\nDone ✅")
