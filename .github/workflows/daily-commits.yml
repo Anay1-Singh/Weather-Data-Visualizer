@@ -1,8 +1,6 @@
 name: Daily add-remove commits
 
 'on':
-  schedule:
-    - cron: '0 15 * * *' # 8:30 pm IST (UTC+05:30)
   workflow_dispatch:
 
 permissions:
