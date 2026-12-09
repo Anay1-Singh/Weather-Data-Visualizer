@@ -34,6 +34,10 @@ df["date"] = pd.to_datetime(df["date"], errors="coerce")
 # Keep only required columns
 df = df[required_columns].copy()
 
+# Treat malformed readings like other missing values.
+for column in ("temp", "rain", "humidity"):
+    df[column] = pd.to_numeric(df[column], errors="coerce")
+
 # Drop rows with missing values
 df = df.dropna()
 

@@ -20,7 +20,7 @@ From that same folder, run:
 python "Assignment 4 Python.py"
 ```
 
-On Windows, you can replace `python` with `py` if needed. The script drops rows with invalid dates or missing required values.
+On Windows, you can replace `python` with `py` if needed. The script drops rows with invalid dates, invalid numeric readings, or missing required values.
 
 ## Output
 
