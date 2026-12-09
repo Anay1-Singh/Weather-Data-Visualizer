@@ -7,7 +7,7 @@ A Python script that reads daily weather observations, summarizes temperature, r
 Use Python 3.10–3.13. From the repository folder, install the dependencies:
 
 ```sh
-python -m pip install "pandas>=2.2,<3" numpy matplotlib
+python -m pip install -r requirements.txt
 ```
 
 The script uses the legacy `M` and `Y` resampling aliases, so use pandas 2.x.
