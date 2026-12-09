@@ -11,6 +11,10 @@ import matplotlib.pyplot as plt
 # ---------- Task 1: Load Data ----------
 print("=== Task 1: Data Loading ===")
 df = pd.read_csv("weather.csv")
+required_columns = ["date", "temp", "rain", "humidity"]
+missing_columns = [name for name in required_columns if name not in df.columns]
+if missing_columns:
+    raise SystemExit("Missing required CSV columns: " + ", ".join(missing_columns))
 
 print("\nHead:")
 print(df.head())
@@ -28,7 +32,7 @@ print("\n=== Task 2: Cleaning & Processing ===")
 df["date"] = pd.to_datetime(df["date"], errors="coerce")
 
 # Keep only required columns
-df = df[["date", "temp", "rain", "humidity"]]
+df = df[required_columns].copy()
 
 # Drop rows with missing values
 df = df.dropna()
