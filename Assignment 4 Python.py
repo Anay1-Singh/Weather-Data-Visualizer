@@ -52,7 +52,8 @@ df = df[required_columns].copy()
 
 # Treat malformed readings like other missing values.
 for column in ("temp", "rain", "humidity"):
-    df[column] = pd.to_numeric(df[column], errors="coerce")
+    readings = pd.to_numeric(df[column], errors="coerce")
+    df[column] = readings.where(np.isfinite(readings))
 
 # Drop rows with missing values
 df = df.dropna()

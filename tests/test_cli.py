@@ -65,6 +65,18 @@ class VisualizerCLI(unittest.TestCase):
                 self.assertNotIn("Traceback", result.stderr)
                 self.assertFalse(self.output.exists())
 
+    def test_infinite_readings_are_not_weather_observations(self):
+        source = self.write_csv(
+            "date,temp,rain,humidity\n2026-01-01,20,0,50\n"
+            "2026-01-02,inf,2,60\n2026-01-03,23,-inf,55\n"
+            "2026-01-04,22,0,+inf\n"
+        )
+        result = self.run_cli(source)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with (self.output / "weather_cleaned.csv").open(newline="", encoding="utf-8") as out:
+            rows = list(csv.DictReader(out))
+        self.assertEqual([row["date"] for row in rows], ["2026-01-01"])
+
 
 if __name__ == "__main__":
     unittest.main()
