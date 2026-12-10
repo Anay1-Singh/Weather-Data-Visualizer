@@ -49,6 +49,22 @@ class VisualizerCLI(unittest.TestCase):
         self.assertIn("Missing required CSV columns: humidity", result.stderr)
         self.assertFalse(self.output.exists())
 
+    def test_file_read_errors_leave_no_outputs(self):
+        cases = (
+            (self.work / "missing.csv", "input CSV not found"),
+            (self.work / "empty.csv", "input CSV is empty"),
+            (self.work / "malformed.csv", "could not parse input CSV"),
+        )
+        cases[1][0].write_text("", encoding="utf-8")
+        cases[2][0].write_text('date,temp,rain,humidity\n"2026-01-01,20,0,55\n', encoding="utf-8")
+        for path, message in cases:
+            with self.subTest(path=path):
+                result = self.run_cli(path)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertFalse(self.output.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

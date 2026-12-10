@@ -17,7 +17,16 @@ args = parser.parse_args()
 
 # ---------- Task 1: Load Data ----------
 print("=== Task 1: Data Loading ===")
-df = pd.read_csv(args.input)
+try:
+    df = pd.read_csv(args.input)
+except FileNotFoundError:
+    parser.error(f"input CSV not found: {args.input}")
+except pd.errors.EmptyDataError:
+    parser.error(f"input CSV is empty: {args.input}")
+except (pd.errors.ParserError, UnicodeError) as exc:
+    parser.error(f"could not parse input CSV {args.input}: {exc}")
+except OSError as exc:
+    parser.error(f"could not read input CSV {args.input}: {exc.strerror or exc}")
 required_columns = ["date", "temp", "rain", "humidity"]
 missing_columns = [name for name in required_columns if name not in df.columns]
 if missing_columns:
