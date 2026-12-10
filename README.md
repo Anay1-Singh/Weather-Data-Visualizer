@@ -37,3 +37,7 @@ By default, the script writes to the current folder. Pass `--output-dir` to keep
 python "Assignment 4 Python.py" --input weather.example.csv --output-dir demo-output
 ```
  With the sample above, the monthly rainfall totals are **1.2** for January and **3.6** for February.
+
+## Run the regression tests
+
+From the repository folder, run `python -m unittest discover -s tests`. The tests use synthetic data and do not overwrite local weather files.
