@@ -83,6 +83,7 @@ monthly_stats = df.resample("ME").agg({
     "rain": ["sum", "mean"],
     "humidity": ["mean"]
 })
+monthly_stats[("rain", "sum")] = df["rain"].resample("ME").sum(min_count=1)
 print("\nMonthly stats (first 5):")
 print(monthly_stats.head())
 
@@ -92,6 +93,7 @@ yearly_stats = df.resample("YE").agg({
     "rain": ["sum", "mean"],
     "humidity": ["mean"]
 })
+yearly_stats[("rain", "sum")] = df["rain"].resample("YE").sum(min_count=1)
 print("\nYearly stats:")
 print(yearly_stats)
 
@@ -114,7 +116,17 @@ plt.savefig(args.output_dir / "daily_temperature.png")
 # 2. Bar chart – monthly rainfall totals
 monthly_rain_sum = monthly_stats["rain"]["sum"]
 plt.figure()
-plt.bar(monthly_rain_sum.index.strftime("%Y-%m"), monthly_rain_sum)
+def plot_monthly_rain(ax, rainfall):
+    months = rainfall.index.strftime("%Y-%m")
+    ax.bar(months, rainfall)
+    missing = rainfall.isna().to_numpy()
+    if missing.any():
+        ax.scatter(months[missing], np.zeros(missing.sum()), marker="x",
+                   color="dimgray", zorder=3, clip_on=False, label="No observations")
+        ax.legend()
+
+
+plot_monthly_rain(plt.gca(), monthly_rain_sum)
 plt.title("Monthly Rainfall Total")
 plt.xlabel("Month")
 plt.ylabel("Rainfall")
@@ -137,7 +149,7 @@ axes[0].plot(daily_mean_temp.index, daily_mean_temp, marker=".")
 axes[0].set_title("Daily Mean Temperature")
 axes[0].set_ylabel("Temp")
 
-axes[1].bar(monthly_rain_sum.index.strftime("%Y-%m"), monthly_rain_sum)
+plot_monthly_rain(axes[1], monthly_rain_sum)
 axes[1].set_title("Monthly Rainfall Total")
 axes[1].set_xlabel("Month")
 axes[1].set_ylabel("Rainfall")
