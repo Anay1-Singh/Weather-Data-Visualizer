@@ -104,8 +104,8 @@ print("\n=== Task 4: Visualization (PNG files will be saved) ===")
 
 # 1. Line chart – daily temperature
 plt.figure()
-plt.plot(df.index, df["temp"])
-plt.title("Daily Temperature")
+plt.plot(daily_mean_temp.index, daily_mean_temp, marker=".")
+plt.title("Daily Mean Temperature")
 plt.xlabel("Date")
 plt.ylabel("Temperature")
 plt.tight_layout()
@@ -133,8 +133,8 @@ plt.savefig(args.output_dir / "humidity_vs_temperature.png")
 
 # 4. Combined figure – temp line + monthly rain bar
 fig, axes = plt.subplots(2, 1)
-axes[0].plot(df.index, df["temp"])
-axes[0].set_title("Daily Temperature")
+axes[0].plot(daily_mean_temp.index, daily_mean_temp, marker=".")
+axes[0].set_title("Daily Mean Temperature")
 axes[0].set_ylabel("Temp")
 
 axes[1].bar(monthly_rain_sum.index.strftime("%Y-%m"), monthly_rain_sum)

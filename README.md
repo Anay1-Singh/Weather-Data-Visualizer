@@ -24,7 +24,7 @@ On Windows, you can replace `python` with `py` if needed. The script drops rows 
 
 ## Output
 
-- `daily_temperature.png`: temperature over time
+- `daily_temperature.png`: average temperature per day, with gaps where no readings exist
 - `monthly_rainfall.png`: rainfall totals by month
 - `humidity_vs_temperature.png`: humidity versus temperature
 - `combined_temp_rain.png`: temperature and rainfall stacked in one figure
