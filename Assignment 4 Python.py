@@ -208,6 +208,7 @@ with (args.output_dir / "weather_report.txt").open("w", encoding="utf-8") as f:
     f.write("===================\n\n")
     f.write("Total records after cleaning: " + str(len(df)) + "\n\n")
 
+    f.write("No observations: NaN rainfall totals indicate missing data, not zero.\n\n")
     f.write("Monthly stats (first few rows):\n")
     f.write(str(monthly_stats.head()) + "\n\n")
 
