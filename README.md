@@ -29,7 +29,7 @@ On Windows, you can replace `python` with `py` if needed. The script drops rows 
 - `humidity_vs_temperature.png`: humidity versus temperature
 - `combined_temp_rain.png`: temperature and rainfall stacked in one figure
 - `weather_cleaned.csv`: cleaned data with month and season columns
-- `weather_report.txt`: summary tables and prompts to interpret the results
+- `weather_report.txt`: summary tables and prompts to interpret the results; records how many rows were kept or dropped. Rainfall totals use only rows that passed validation.
 
 By default, the script writes to the current folder. Pass `--output-dir` to keep generated files separate. The script replaces outputs with the same names. For example:
 

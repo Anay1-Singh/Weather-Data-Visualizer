@@ -27,6 +27,7 @@ except (pd.errors.ParserError, UnicodeError) as exc:
     parser.error(f"could not parse input CSV {args.input}: {exc}")
 except OSError as exc:
     parser.error(f"could not read input CSV {args.input}: {exc.strerror or exc}")
+rows_read = len(df)
 required_columns = ["date", "temp", "rain", "humidity"]
 missing_columns = [name for name in required_columns if name not in df.columns]
 if missing_columns:
@@ -221,7 +222,11 @@ print("Cleaned data saved to weather_cleaned.csv")
 with (outputs["report"]).open("w", encoding="utf-8") as f:
     f.write("Weather Data Report\n")
     f.write("===================\n\n")
-    f.write("Total records after cleaning: " + str(len(df)) + "\n\n")
+    f.write(f"Rows read from CSV: {rows_read}\n")
+    f.write(f"Total records after cleaning: {len(df)}\n")
+    f.write(f"Rows dropped during cleaning: {rows_read - len(df)}\n")
+    f.write("Rainfall totals use retained rows only; rows with missing or invalid "
+            "values in any required column are excluded.\n\n")
 
     f.write("No observations: NaN rainfall totals indicate missing data, not zero.\n\n")
     f.write("Monthly stats (first few rows):\n")

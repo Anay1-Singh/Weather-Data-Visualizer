@@ -112,5 +112,21 @@ class VisualizerCLI(unittest.TestCase):
         self.assertEqual(list(self.output.iterdir()), [alias])
 
 
+    def test_report_discloses_removed_rows_and_rainfall_coverage(self):
+        source = self.write_csv(
+            "date,temp,rain,humidity\n2026-01-01,16,4,60\n"
+            "2026-01-02,17,100,\n2026-01-03,18,2,64\n"
+        )
+        result = self.run_cli(source)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = (self.output / "weather_report.txt").read_text(encoding="utf-8")
+        self.assertIn("Rows read from CSV: 3", report)
+        self.assertIn("Total records after cleaning: 2", report)
+        self.assertIn("Rows dropped during cleaning: 1", report)
+        self.assertIn("Rainfall totals use retained rows only", report)
+        with (self.output / "weather_cleaned.csv").open(newline="", encoding="utf-8") as out:
+            self.assertEqual(sum(float(row["rain"]) for row in csv.DictReader(out)), 6)
+
+
 if __name__ == "__main__":
     unittest.main()
