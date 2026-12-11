@@ -7,3 +7,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-11 #3: Daily temperatures of 18 and 26 degrees span 8 degrees.
 - 2026-12-11 #4: Rainfall readings of 1.2 and 3.4 mm sum to 4.6 mm.
 - 2026-12-11 #5: For 5, 8, and 20 mm rainfall, the median is 8 mm.
+- 2026-12-11 #6: Humidity readings of 60 and 70 percent differ by 10 percentage points.
