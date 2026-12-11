@@ -97,8 +97,23 @@ yearly_stats[("rain", "sum")] = df["rain"].resample("YE").sum(min_count=1)
 print("\nYearly stats:")
 print(yearly_stats)
 
-if args.input.resolve() == (args.output_dir / "weather_cleaned.csv").resolve():
-    parser.error("choose an output directory that will not overwrite the input CSV")
+outputs = {
+    "daily_temperature": args.output_dir / "daily_temperature.png",
+    "monthly_rainfall": args.output_dir / "monthly_rainfall.png",
+    "humidity_temperature": args.output_dir / "humidity_vs_temperature.png",
+    "combined": args.output_dir / "combined_temp_rain.png",
+    "cleaned": args.output_dir / "weather_cleaned.csv",
+    "report": args.output_dir / "weather_report.txt",
+}
+for destination in outputs.values():
+    try:
+        aliases_input = destination.samefile(args.input)
+    except FileNotFoundError:
+        continue
+    except OSError as exc:
+        parser.error(f"could not check output path {destination}: {exc.strerror or exc}")
+    if aliases_input:
+        parser.error(f"output {destination} would overwrite the input CSV; choose another output directory")
 args.output_dir.mkdir(parents=True, exist_ok=True)
 
 # ---------- Task 4: Visualization ----------
@@ -111,7 +126,7 @@ plt.title("Daily Mean Temperature")
 plt.xlabel("Date")
 plt.ylabel("Temperature")
 plt.tight_layout()
-plt.savefig(args.output_dir / "daily_temperature.png")
+plt.savefig(outputs["daily_temperature"])
 
 # 2. Bar chart – monthly rainfall totals
 monthly_rain_sum = monthly_stats["rain"]["sum"]
@@ -132,7 +147,7 @@ plt.xlabel("Month")
 plt.ylabel("Rainfall")
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig(args.output_dir / "monthly_rainfall.png")
+plt.savefig(outputs["monthly_rainfall"])
 
 # 3. Scatter – humidity vs temperature
 plt.figure()
@@ -141,7 +156,7 @@ plt.title("Humidity vs Temperature")
 plt.xlabel("Temperature")
 plt.ylabel("Humidity")
 plt.tight_layout()
-plt.savefig(args.output_dir / "humidity_vs_temperature.png")
+plt.savefig(outputs["humidity_temperature"])
 
 # 4. Combined figure – temp line + monthly rain bar
 fig, axes = plt.subplots(2, 1)
@@ -157,7 +172,7 @@ for label in axes[1].get_xticklabels():
     label.set_rotation(45)
 
 plt.tight_layout()
-plt.savefig(args.output_dir / "combined_temp_rain.png")
+plt.savefig(outputs["combined"])
 
 # ---------- Task 5: Grouping & Aggregation ----------
 print("\n=== Task 5: Grouping & Aggregation ===")
@@ -199,11 +214,11 @@ print(season_group)
 print("\n=== Task 6: Export & Report ===")
 
 # Export cleaned data
-df.to_csv(args.output_dir / "weather_cleaned.csv")
+df.to_csv(outputs["cleaned"])
 print("Cleaned data saved to weather_cleaned.csv")
 
 # Write simple text report
-with (args.output_dir / "weather_report.txt").open("w", encoding="utf-8") as f:
+with (outputs["report"]).open("w", encoding="utf-8") as f:
     f.write("Weather Data Report\n")
     f.write("===================\n\n")
     f.write("Total records after cleaning: " + str(len(df)) + "\n\n")

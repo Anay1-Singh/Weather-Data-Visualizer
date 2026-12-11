@@ -78,5 +78,39 @@ class VisualizerCLI(unittest.TestCase):
         self.assertEqual([row["date"] for row in rows], ["2026-01-01"])
 
 
+    def test_output_names_cannot_overwrite_input(self):
+        self.output.mkdir()
+        payload = b"date,temp,rain,humidity\n2026-01-01,20,0,55\n"
+        names = (
+            "daily_temperature.png", "monthly_rainfall.png", "humidity_vs_temperature.png",
+            "combined_temp_rain.png", "weather_cleaned.csv", "weather_report.txt",
+        )
+        for name in names:
+            with self.subTest(name=name):
+                source = self.output / name
+                source.write_bytes(payload)
+                result = self.run_cli(source)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("would overwrite the input CSV", result.stderr)
+                self.assertEqual(source.read_bytes(), payload)
+                self.assertEqual(list(self.output.iterdir()), [source])
+                source.unlink()
+
+    def test_hard_link_output_cannot_overwrite_input(self):
+        source = self.write_csv("date,temp,rain,humidity\n2026-01-01,20,0,55\n")
+        payload = source.read_bytes()
+        self.output.mkdir()
+        alias = self.output / "weather_report.txt"
+        try:
+            os.link(source, alias)
+        except OSError as exc:
+            self.skipTest(f"Hard links are unavailable: {exc}")
+        result = self.run_cli(source)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("would overwrite the input CSV", result.stderr)
+        self.assertEqual(source.read_bytes(), payload)
+        self.assertEqual(list(self.output.iterdir()), [alias])
+
+
 if __name__ == "__main__":
     unittest.main()
