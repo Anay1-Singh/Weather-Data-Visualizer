@@ -11,3 +11,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-11 #7: For five days with measurements and two without, coverage is 5 of 7 days.
 - 2026-12-11 #8: In a 10 mm rain total, a 2 mm reading accounts for 20 percent.
 - 2026-12-12 #1: One centimetre of rain is the same depth as ten millimetres.
+- 2026-12-12 #2: Seven wet days out of fourteen days is a 50 percent wet-day share.
