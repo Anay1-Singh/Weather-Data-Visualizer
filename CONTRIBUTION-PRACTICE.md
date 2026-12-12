@@ -15,3 +15,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-12 #3: A synthetic total of 12 mm across four measured days averages 3 mm per measured day.
 - 2026-12-12 #4: Convert 20 degrees Celsius to 68 degrees Fahrenheit.
 - 2026-12-12 #5: An increase in rain from 4 mm to 6 mm is a 50 percent increase.
+- 2026-12-12 #6: If the lowest synthetic reading is minus 3 and the highest is 7, the range is 10 degrees.
