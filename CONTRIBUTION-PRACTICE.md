@@ -13,3 +13,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-12 #1: One centimetre of rain is the same depth as ten millimetres.
 - 2026-12-12 #2: Seven wet days out of fourteen days is a 50 percent wet-day share.
 - 2026-12-12 #3: A synthetic total of 12 mm across four measured days averages 3 mm per measured day.
+- 2026-12-12 #4: Convert 20 degrees Celsius to 68 degrees Fahrenheit.
