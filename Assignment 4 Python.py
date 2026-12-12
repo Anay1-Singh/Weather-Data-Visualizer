@@ -229,8 +229,8 @@ with (outputs["report"]).open("w", encoding="utf-8") as f:
             "values in any required column are excluded.\n\n")
 
     f.write("No observations: NaN rainfall totals indicate missing data, not zero.\n\n")
-    f.write("Monthly stats (first few rows):\n")
-    f.write(str(monthly_stats.head()) + "\n\n")
+    f.write("Monthly stats (all months):\n")
+    f.write(monthly_stats.to_string() + "\n\n")
 
     f.write("Yearly stats:\n")
     f.write(str(yearly_stats) + "\n\n")

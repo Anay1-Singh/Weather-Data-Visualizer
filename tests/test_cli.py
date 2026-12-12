@@ -128,5 +128,23 @@ class VisualizerCLI(unittest.TestCase):
             self.assertEqual(sum(float(row["rain"]) for row in csv.DictReader(out)), 6)
 
 
+    def test_saved_report_includes_months_beyond_the_console_preview(self):
+        source = self.write_csv(
+            "date,temp,rain,humidity\n2026-01-01,20,0,55\n2026-06-01,24,8,61\n"
+        )
+        result = self.run_cli(source)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        preview = result.stdout.split("Monthly stats (first 5):", 1)[1].split("Yearly stats:", 1)[0]
+        report = (self.output / "weather_report.txt").read_text(encoding="utf-8")
+        monthly = report.split("Monthly stats (all months):", 1)[1].split("Yearly stats:", 1)[0]
+        self.assertNotIn("2026-06-30", preview)
+        rows = {line.split()[0]: line.split()[1:] for line in monthly.splitlines()
+                if line.startswith("2026-")}
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(float(rows["2026-01-31"][4]), 0)
+        self.assertEqual(rows["2026-02-28"][4], "NaN")
+        self.assertEqual(float(rows["2026-06-30"][4]), 8)
+
+
 if __name__ == "__main__":
     unittest.main()
