@@ -18,3 +18,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-12 #6: If the lowest synthetic reading is minus 3 and the highest is 7, the range is 10 degrees.
 - 2026-12-12 #7: The first four synthetic hourly rain readings 0, 2, 0, and 4 mm total 6 mm.
 - 2026-12-13 #1: Synthetic example: a 1.5 mm shower and a 2.0 mm shower total 3.5 mm.
+- 2026-12-13 #2: Synthetic example: 11 C before sunrise and 19 C in the afternoon span 8 C.
