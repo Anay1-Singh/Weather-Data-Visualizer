@@ -130,7 +130,8 @@ class VisualizerCLI(unittest.TestCase):
 
     def test_saved_report_includes_months_beyond_the_console_preview(self):
         source = self.write_csv(
-            "date,temp,rain,humidity\n2026-01-01,20,0,55\n2026-06-01,24,8,61\n"
+            "date,temp,rain,humidity\n2026-01-01,20,0,55\n"
+            "2026-01-01,22,0,60\n2026-01-02,23,99,\n2026-06-01,24,8,61\n"
         )
         result = self.run_cli(source)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -144,6 +145,13 @@ class VisualizerCLI(unittest.TestCase):
         self.assertEqual(float(rows["2026-01-31"][4]), 0)
         self.assertEqual(rows["2026-02-28"][4], "NaN")
         self.assertEqual(float(rows["2026-06-30"][4]), 8)
+        self.assertIn("Retained readings count CSV rows after cleaning", report)
+        self.assertEqual([int(rows[day][-1]) for day in
+                          ("2026-01-31", "2026-02-28", "2026-06-30")], [2, 0, 1])
+        yearly = report.split("Yearly stats:", 1)[1].split("Grouped by month:", 1)[0]
+        year = next(line.split() for line in yearly.splitlines() if line.startswith("2026-12-31"))
+        self.assertEqual(int(year[-1]), 3)
+        self.assertEqual(float(year[5]), 8)
 
 
 if __name__ == "__main__":

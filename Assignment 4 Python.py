@@ -85,6 +85,7 @@ monthly_stats = df.resample("ME").agg({
     "humidity": ["mean"]
 })
 monthly_stats[("rain", "sum")] = df["rain"].resample("ME").sum(min_count=1)
+monthly_stats[("retained", "readings")] = df.resample("ME").size()
 print("\nMonthly stats (first 5):")
 print(monthly_stats.head())
 
@@ -95,6 +96,7 @@ yearly_stats = df.resample("YE").agg({
     "humidity": ["mean"]
 })
 yearly_stats[("rain", "sum")] = df["rain"].resample("YE").sum(min_count=1)
+yearly_stats[("retained", "readings")] = df.resample("YE").size()
 print("\nYearly stats:")
 print(yearly_stats)
 
@@ -228,12 +230,13 @@ with (outputs["report"]).open("w", encoding="utf-8") as f:
     f.write("Rainfall totals use retained rows only; rows with missing or invalid "
             "values in any required column are excluded.\n\n")
 
+    f.write("Retained readings count CSV rows after cleaning, not distinct days.\n")
     f.write("No observations: NaN rainfall totals indicate missing data, not zero.\n\n")
     f.write("Monthly stats (all months):\n")
     f.write(monthly_stats.to_string() + "\n\n")
 
     f.write("Yearly stats:\n")
-    f.write(str(yearly_stats) + "\n\n")
+    f.write(yearly_stats.to_string() + "\n\n")
 
     f.write("Grouped by month:\n")
     f.write(str(month_group) + "\n\n")
