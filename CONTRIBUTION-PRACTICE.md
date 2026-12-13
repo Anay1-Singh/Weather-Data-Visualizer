@@ -21,3 +21,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-13 #2: Synthetic example: 11 C before sunrise and 19 C in the afternoon span 8 C.
 - 2026-12-13 #3: Synthetic example: two readings on one day count as two readings, not two days.
 - 2026-12-13 #4: Synthetic example: 60% and 70% relative humidity average 65%.
+- 2026-12-13 #5: Synthetic example: rainfall of 0 mm is a measurement; a missing reading is not.
