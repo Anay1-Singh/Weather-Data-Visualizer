@@ -22,3 +22,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-13 #3: Synthetic example: two readings on one day count as two readings, not two days.
 - 2026-12-13 #4: Synthetic example: 60% and 70% relative humidity average 65%.
 - 2026-12-13 #5: Synthetic example: rainfall of 0 mm is a measurement; a missing reading is not.
+- 2026-12-13 #6: Synthetic example: measured daily rain of 0, 3, and 6 mm totals 9 mm.
