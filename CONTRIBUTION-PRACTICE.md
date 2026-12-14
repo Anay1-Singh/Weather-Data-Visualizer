@@ -26,3 +26,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-13 #7: Synthetic example: temperatures of 16, 18, and 23 C average 19 C.
 - 2026-12-14 #1: Synthetic example: A day with readings of 9 C and 17 C has a mean of 13 C.
 - 2026-12-14 #2: Synthetic example: Four showers of 0.5 mm each add up to 2 mm.
+- 2026-12-14 #3: Synthetic example: Humidity readings of 48%, 55%, and 62% average 55%.
