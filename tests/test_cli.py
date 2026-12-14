@@ -43,6 +43,20 @@ class VisualizerCLI(unittest.TestCase):
         report = (self.output / "weather_report.txt").read_text(encoding="utf-8")
         self.assertIn("Total records after cleaning: 6", report)
 
+    def test_output_directory_cannot_be_a_file(self):
+        blocked = self.output
+        blocked.write_text("keep this file", encoding="utf-8")
+        for output in (blocked, blocked / "nested"):
+            with self.subTest(output=output):
+                self.output = output
+                result = self.run_cli(ROOT / "weather.example.csv")
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn("could not create output directory", result.stderr)
+                self.assertIn(str(output), result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertEqual(blocked.read_text(encoding="utf-8"), "keep this file")
+                self.assertEqual(list(self.work.iterdir()), [blocked])
+
     def test_missing_column_leaves_no_outputs(self):
         result = self.run_cli(self.write_csv("date,temp,rain\n2026-01-01,20,0\n"))
         self.assertNotEqual(result.returncode, 0)

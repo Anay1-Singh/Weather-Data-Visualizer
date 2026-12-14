@@ -111,13 +111,16 @@ outputs = {
 for destination in outputs.values():
     try:
         aliases_input = destination.samefile(args.input)
-    except FileNotFoundError:
+    except (FileNotFoundError, NotADirectoryError):
         continue
     except OSError as exc:
         parser.error(f"could not check output path {destination}: {exc.strerror or exc}")
     if aliases_input:
         parser.error(f"output {destination} would overwrite the input CSV; choose another output directory")
-args.output_dir.mkdir(parents=True, exist_ok=True)
+try:
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+except OSError as exc:
+    parser.error(f"could not create output directory {args.output_dir}: {exc.strerror or exc}")
 
 # ---------- Task 4: Visualization ----------
 print("\n=== Task 4: Visualization (PNG files will be saved) ===")
