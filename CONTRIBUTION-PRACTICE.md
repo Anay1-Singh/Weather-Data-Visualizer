@@ -31,3 +31,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-14 #5: Synthetic example: If the daily minimum is 5 C and the maximum is 14 C, the range is 9 C.
 - 2026-12-14 #6: Synthetic example: A rain gauge reading of 0.2 mm is greater than measured zero.
 - 2026-12-14 #7: Synthetic example: Synthetic hourly rain of 1.2, 0, and 2.8 mm sums to 4 mm.
+- 2026-12-14 #8: Synthetic example: A temperature sequence of 8, 12, and 10 C has a median of 10 C.
