@@ -29,3 +29,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-14 #3: Synthetic example: Humidity readings of 48%, 55%, and 62% average 55%.
 - 2026-12-14 #4: Synthetic example: A month with three retained readings has a reading count of three even if two share a date.
 - 2026-12-14 #5: Synthetic example: If the daily minimum is 5 C and the maximum is 14 C, the range is 9 C.
+- 2026-12-14 #6: Synthetic example: A rain gauge reading of 0.2 mm is greater than measured zero.
