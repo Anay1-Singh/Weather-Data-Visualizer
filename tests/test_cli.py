@@ -43,6 +43,27 @@ class VisualizerCLI(unittest.TestCase):
         report = (self.output / "weather_report.txt").read_text(encoding="utf-8")
         self.assertIn("Total records after cleaning: 6", report)
 
+    def test_output_filename_cannot_be_a_directory(self):
+        self.output.mkdir()
+        blocker = self.output / "monthly_rainfall.png"
+        blocker.mkdir()
+        original = self.output / "daily_temperature.png"
+        original.write_bytes(b"keep existing output")
+        result = self.run_cli(ROOT / "weather.example.csv")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn(str(blocker), result.stderr)
+        self.assertIn("is a directory", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual(set(self.output.iterdir()), {blocker, original})
+        self.assertEqual(list(blocker.iterdir()), [])
+        self.assertEqual(original.read_bytes(), b"keep existing output")
+
+        blocker.rmdir()
+        result = self.run_cli(ROOT / "weather.example.csv")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(original.read_bytes()[:8], bytes.fromhex("89504e470d0a1a0a"))
+        self.assertTrue(blocker.is_file())
+
     def test_output_directory_cannot_be_a_file(self):
         blocked = self.output
         blocked.write_text("keep this file", encoding="utf-8")

@@ -111,12 +111,15 @@ outputs = {
 for destination in outputs.values():
     try:
         aliases_input = destination.samefile(args.input)
+        output_is_directory = destination.is_dir()
     except (FileNotFoundError, NotADirectoryError):
         continue
     except OSError as exc:
         parser.error(f"could not check output path {destination}: {exc.strerror or exc}")
     if aliases_input:
         parser.error(f"output {destination} would overwrite the input CSV; choose another output directory")
+    if output_is_directory:
+        parser.error(f"output {destination} is a directory; choose another output directory")
 try:
     args.output_dir.mkdir(parents=True, exist_ok=True)
 except OSError as exc:
