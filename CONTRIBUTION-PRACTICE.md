@@ -34,3 +34,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-14 #8: Synthetic example: A temperature sequence of 8, 12, and 10 C has a median of 10 C.
 - 2026-12-14 #9: Synthetic example: One month with no retained readings contributes no measured rainfall to the annual total.
 - 2026-12-15 #1: Synthetic example: Two showers of 0.7 and 1.3 mm total 2.0 mm.
+- 2026-12-15 #2: Synthetic example: Morning and evening temperatures of 12 and 18 C average 15 C.
