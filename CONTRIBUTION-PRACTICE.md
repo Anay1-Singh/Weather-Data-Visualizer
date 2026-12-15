@@ -37,3 +37,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-15 #2: Synthetic example: Morning and evening temperatures of 12 and 18 C average 15 C.
 - 2026-12-15 #3: Synthetic example: A humidity reading of 80% is 25 percentage points above 55%.
 - 2026-12-15 #4: Synthetic example: Rainfall of 2 mm on each of three days totals 6 mm.
+- 2026-12-15 #5: Synthetic example: A range from -2 to 6 C spans 8 C.
