@@ -39,3 +39,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-15 #4: Synthetic example: Rainfall of 2 mm on each of three days totals 6 mm.
 - 2026-12-15 #5: Synthetic example: A range from -2 to 6 C spans 8 C.
 - 2026-12-15 #6: Synthetic example: Readings of 3 and 9 mm on one day make two rows, not two days.
+- 2026-12-15 #7: Synthetic example: For temperatures of 10, 10, and 16 C, the mean is 12 C.
