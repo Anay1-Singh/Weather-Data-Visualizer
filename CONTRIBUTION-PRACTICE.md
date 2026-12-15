@@ -44,3 +44,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-15 #9: Synthetic example: A 6 mm rainfall total over four measured days averages 1.5 mm per day.
 - 2026-12-15 #10: Synthetic example: Two showers of 2.4 and 0.6 mm add up to 3.0 mm.
 - 2026-12-15 #11: Synthetic example: A low of 7 C and a high of 21 C are 14 C apart.
+- 2026-12-15 #12: Synthetic example: Relative humidities of 42% and 58% have a mean of 50%.
