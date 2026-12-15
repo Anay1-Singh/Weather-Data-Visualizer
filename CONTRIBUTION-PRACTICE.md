@@ -45,3 +45,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-15 #10: Synthetic example: Two showers of 2.4 and 0.6 mm add up to 3.0 mm.
 - 2026-12-15 #11: Synthetic example: A low of 7 C and a high of 21 C are 14 C apart.
 - 2026-12-15 #12: Synthetic example: Relative humidities of 42% and 58% have a mean of 50%.
+- 2026-12-15 #13: Synthetic example: Two measured dry days sum to a recorded 0 mm of rain.
