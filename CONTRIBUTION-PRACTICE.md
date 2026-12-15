@@ -41,3 +41,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-15 #6: Synthetic example: Readings of 3 and 9 mm on one day make two rows, not two days.
 - 2026-12-15 #7: Synthetic example: For temperatures of 10, 10, and 16 C, the mean is 12 C.
 - 2026-12-15 #8: Synthetic example: One measured 0 mm rainfall and one missing value are not two observations.
+- 2026-12-15 #9: Synthetic example: A 6 mm rainfall total over four measured days averages 1.5 mm per day.
