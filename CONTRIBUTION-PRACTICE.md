@@ -51,3 +51,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-15 #16: Synthetic example: A day with readings of 6, 9, and 12 C averages 9 C.
 - 2026-12-15 #17: Synthetic example: A rise from 65% to 71% humidity is six percentage points.
 - 2026-12-15 #18: Synthetic example: If three retained readings occurred on two dates, the reading count is three.
+- 2026-12-15 #19: Synthetic example: Measured totals of 4 mm in May and 7 mm in June add to 11 mm.
