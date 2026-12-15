@@ -49,3 +49,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-15 #14: Synthetic example: For 14, 18, and 22 C, the median is 18 C.
 - 2026-12-15 #15: Synthetic example: One 0.25 mm reading and one 0.75 mm reading total 1.0 mm.
 - 2026-12-15 #16: Synthetic example: A day with readings of 6, 9, and 12 C averages 9 C.
+- 2026-12-15 #17: Synthetic example: A rise from 65% to 71% humidity is six percentage points.
