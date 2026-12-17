@@ -56,3 +56,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-17 #2: Synthetic example: Three rainfall readings of 0, 0.5, and 1 mm total 1.5 mm.
 - 2026-12-17 #3: Synthetic example: January can have four readings but only three distinct dates.
 - 2026-12-17 #4: Synthetic example: Relative humidity readings of 40% and 52% average 46%.
+- 2026-12-17 #5: Synthetic example: A day with no retained readings has no measured daily mean.
