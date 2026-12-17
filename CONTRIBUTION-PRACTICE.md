@@ -66,3 +66,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-17 #12: Synthetic example: A fixture with February missing should not represent February as dry.
 - 2026-12-17 #13: Synthetic example: Rainfall values of 1.1 and 2.8 mm sum to 3.9 mm.
 - 2026-12-17 #14: Synthetic example: Observations at 11 and 15 C span 4 C.
+- 2026-12-17 #15: Synthetic example: The median of 12, 17, and 25 C is 17 C.
