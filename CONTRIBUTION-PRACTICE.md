@@ -62,3 +62,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-17 #8: Synthetic example: A drop from 76% to 61% humidity is 15 percentage points.
 - 2026-12-17 #9: Synthetic example: Temperatures of -3 and 5 C have a mean of 1 C.
 - 2026-12-17 #10: Synthetic example: If only three of four rows are valid, the retained count is three.
+- 2026-12-17 #11: Synthetic example: A dry observation contributes zero rain and still counts as a reading.
