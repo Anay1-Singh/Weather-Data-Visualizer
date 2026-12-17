@@ -70,3 +70,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-17 #16: Synthetic example: Two equal readings of 58% humidity still count as two observations.
 - 2026-12-17 #17: Synthetic example: An annual total of 8 mm across two measured periods could comprise 3 and 5 mm.
 - 2026-12-17 #18: Synthetic example: A retained rain reading of 0.1 mm is still nonzero.
+- 2026-12-17 #19: Synthetic example: An average of four temperatures at 20 C is 20 C.
