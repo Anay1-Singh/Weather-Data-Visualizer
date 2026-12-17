@@ -29,9 +29,9 @@ On Windows, you can replace `python` with `py` if needed. The script drops rows 
 - `humidity_vs_temperature.png`: humidity versus temperature
 - `combined_temp_rain.png`: temperature and rainfall stacked in one figure
 - `weather_cleaned.csv`: cleaned data with month and season columns
-- `weather_report.txt`: summary tables and prompts to interpret the results; records how many rows were kept or dropped. Rainfall totals use only rows that passed validation.
+- `weather_report.txt`: summary tables and prompts to interpret the results; records how many rows were kept or dropped and how many readings each month and year contains. Counts refer to readings, not distinct dates. Rainfall totals use only rows that passed validation.
 
-By default, the script writes to the current folder. Pass `--output-dir` to keep generated files separate. The script replaces outputs with the same names. For example:
+By default, the script writes to the current folder. Pass `--output-dir` to keep generated files separate. The script replaces existing files with the same output names. If one of those names is a directory, it stops before writing any outputs. Choose a different output folder in that case. For example:
 
 ```sh
 python "Assignment 4 Python.py" --input weather.example.csv --output-dir demo-output
