@@ -58,3 +58,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-17 #4: Synthetic example: Relative humidity readings of 40% and 52% average 46%.
 - 2026-12-17 #5: Synthetic example: A day with no retained readings has no measured daily mean.
 - 2026-12-17 #6: Synthetic example: January totals of 2 mm in one year and 5 mm in another pool to 7 mm.
+- 2026-12-17 #7: Synthetic example: A 4 mm shower is twice the rainfall of a 2 mm shower.
