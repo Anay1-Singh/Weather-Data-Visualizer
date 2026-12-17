@@ -53,3 +53,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-15 #18: Synthetic example: If three retained readings occurred on two dates, the reading count is three.
 - 2026-12-15 #19: Synthetic example: Measured totals of 4 mm in May and 7 mm in June add to 11 mm.
 - 2026-12-17 #1: Synthetic example: A high of 24 C and a low of 15 C give a range of 9 C.
+- 2026-12-17 #2: Synthetic example: Three rainfall readings of 0, 0.5, and 1 mm total 1.5 mm.
