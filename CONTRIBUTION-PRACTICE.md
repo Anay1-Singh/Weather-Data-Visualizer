@@ -72,3 +72,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-17 #18: Synthetic example: A retained rain reading of 0.1 mm is still nonzero.
 - 2026-12-17 #19: Synthetic example: An average of four temperatures at 20 C is 20 C.
 - 2026-12-19 #1: Synthetic example: Calendar-month totals of 3 mm and 8 mm for separate Aprils pool to 11 mm.
+- 2026-12-19 #2: Synthetic example: A dry day recorded as 0 mm is not a gap in the series.
