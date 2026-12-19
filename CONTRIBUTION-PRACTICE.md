@@ -80,3 +80,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-19 #7: Synthetic example: A maximum of 26 C minus a minimum of 14 C yields a 12 C range.
 - 2026-12-19 #8: Synthetic example: A 1.8 mm shower and a 0.2 mm shower sum to 2 mm.
 - 2026-12-19 #9: Synthetic example: Three measured zero-rain days total zero, even if a fourth day is unobserved.
+- 2026-12-19 #10: Synthetic example: A drop from 82% to 70% humidity is 12 percentage points.
