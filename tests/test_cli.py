@@ -163,6 +163,27 @@ class VisualizerCLI(unittest.TestCase):
             self.assertEqual(sum(float(row["rain"]) for row in csv.DictReader(out)), 6)
 
 
+    def test_report_distinguishes_calendar_months_from_pooled_months(self):
+        source = self.write_csv(
+            "date,temp,rain,humidity\n2025-01-01,20,2,55\n2026-01-01,24,5,61\n"
+        )
+        result = self.run_cli(source)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = (self.output / "weather_report.txt").read_text(encoding="utf-8")
+        monthly = report.split("Monthly stats (all months):", 1)[1].split("Yearly stats:", 1)[0]
+        rows = {row.split()[0]: row.split() for row in monthly.splitlines()
+                if row.startswith(("2025-", "2026-"))}
+        self.assertEqual(float(rows["2025-01-31"][5]), 2)
+        self.assertEqual(float(rows["2026-01-31"][5]), 5)
+        pooled = report.split("Grouped by month of year (all years pooled):", 1)[1]
+        months, seasons = pooled.split("Grouped by season (all years pooled):", 1)
+        january = next(row.split() for row in months.splitlines()
+                       if row.split() and row.split()[0] == "1")
+        winter = next(row.split() for row in seasons.splitlines()
+                      if row.startswith("Winter"))
+        self.assertEqual(float(january[2]), 7)
+        self.assertEqual(float(winter[2]), 7)
+
     def test_saved_report_includes_months_beyond_the_console_preview(self):
         source = self.write_csv(
             "date,temp,rain,humidity\n2026-01-01,20,0,55\n"
@@ -183,7 +204,7 @@ class VisualizerCLI(unittest.TestCase):
         self.assertIn("Retained readings count CSV rows after cleaning", report)
         self.assertEqual([int(rows[day][-1]) for day in
                           ("2026-01-31", "2026-02-28", "2026-06-30")], [2, 0, 1])
-        yearly = report.split("Yearly stats:", 1)[1].split("Grouped by month:", 1)[0]
+        yearly = report.split("Yearly stats:", 1)[1].split("Grouped by month of year (all years pooled):", 1)[0]
         year = next(line.split() for line in yearly.splitlines() if line.startswith("2026-12-31"))
         self.assertEqual(int(year[-1]), 3)
         self.assertEqual(float(year[5]), 8)

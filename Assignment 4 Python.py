@@ -195,7 +195,7 @@ month_group = df.groupby("month").agg({
     "rain": "sum",
     "humidity": "mean"
 })
-print("\nGrouped by month:")
+print("\nGrouped by month of year (all years pooled):")
 print(month_group)
 
 # Simple season function
@@ -216,7 +216,7 @@ season_group = df.groupby("season").agg({
     "rain": "sum",
     "humidity": "mean"
 })
-print("\nGrouped by season:")
+print("\nGrouped by season (all years pooled):")
 print(season_group)
 
 # ---------- Task 6: Export & Storytelling ----------
@@ -244,10 +244,10 @@ with (outputs["report"]).open("w", encoding="utf-8") as f:
     f.write("Yearly stats:\n")
     f.write(yearly_stats.to_string() + "\n\n")
 
-    f.write("Grouped by month:\n")
+    f.write("Grouped by month of year (all years pooled):\n")
     f.write(str(month_group) + "\n\n")
 
-    f.write("Grouped by season:\n")
+    f.write("Grouped by season (all years pooled):\n")
     f.write(str(season_group) + "\n\n")
 
     f.write("Interpretation (fill in by yourself):\n")
