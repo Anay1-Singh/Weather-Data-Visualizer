@@ -87,3 +87,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-19 #14: Synthetic example: Six readings distributed across three days need not be two per day.
 - 2026-12-19 #15: Synthetic example: The lowest of 20, 15, and 17 C is 15 C.
 - 2026-12-19 #16: Synthetic example: Two January readings in different years belong to different calendar-month rows.
+- 2026-12-19 #17: Synthetic example: A retained 0.3 mm reading increases a 1.2 mm rainfall total to 1.5 mm.
