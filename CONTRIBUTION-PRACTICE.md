@@ -77,3 +77,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-19 #4: Synthetic example: Humidity of 54% and 66% averages 60% with equal weighting.
 - 2026-12-19 #5: Synthetic example: A month containing one retained row has a reading count of one.
 - 2026-12-19 #6: Synthetic example: One date with four observations still represents one distinct date.
+- 2026-12-19 #7: Synthetic example: A maximum of 26 C minus a minimum of 14 C yields a 12 C range.
