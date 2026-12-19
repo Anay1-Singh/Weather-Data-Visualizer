@@ -75,3 +75,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-19 #2: Synthetic example: A dry day recorded as 0 mm is not a gap in the series.
 - 2026-12-19 #3: Synthetic example: Two temperatures of 7 C and 19 C have a mean of 13 C.
 - 2026-12-19 #4: Synthetic example: Humidity of 54% and 66% averages 60% with equal weighting.
+- 2026-12-19 #5: Synthetic example: A month containing one retained row has a reading count of one.
