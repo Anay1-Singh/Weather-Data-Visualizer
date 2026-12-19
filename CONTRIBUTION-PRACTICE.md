@@ -83,3 +83,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-19 #10: Synthetic example: A drop from 82% to 70% humidity is 12 percentage points.
 - 2026-12-19 #11: Synthetic example: A February total of 6 mm and a March total of 4 mm sum to 10 mm.
 - 2026-12-19 #12: Synthetic example: Temperatures of -4 and 2 C average -1 C.
+- 2026-12-19 #13: Synthetic example: The median of 13, 16, and 28 C is 16 C.
