@@ -103,3 +103,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-20 #11: Synthetic weather example: Rain-band reading: 21.4 C, 97% humidity, 12.6 mm rain.
 - 2026-12-20 #12: Synthetic weather example: Frosty dawn: -1.6 C, 78% humidity, 0.0 mm rain.
 - 2026-12-20 #13: Synthetic weather example: Post-shower clearing: 19.7 C, 71% humidity, 0.4 mm rain.
+- 2026-12-20 #14: Synthetic weather example: Lakefront morning: 14.6 C, 89% humidity, 0.0 mm rain.
