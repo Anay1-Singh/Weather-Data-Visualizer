@@ -99,3 +99,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-20 #7: Synthetic weather example: Clear desert noon: 33.9 C, 17% humidity, 0.0 mm rain.
 - 2026-12-20 #8: Synthetic weather example: Foggy valley: 11.2 C, 99% humidity, 0.0 mm rain.
 - 2026-12-20 #9: Synthetic weather example: Windy plateau: 16.5 C, 44% humidity, 0.0 mm rain.
+- 2026-12-20 #10: Synthetic weather example: Humid dusk: 27.8 C, 85% humidity, 0.0 mm rain.
