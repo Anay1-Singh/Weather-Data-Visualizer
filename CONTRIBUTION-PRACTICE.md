@@ -108,3 +108,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-20 #16: Synthetic weather example: Dry foothills: 18.4 C, 35% humidity, 0.0 mm rain.
 - 2026-12-20 #17: Synthetic weather example: Overcast valley afternoon: 17.9 C, 76% humidity, 0.2 mm rain.
 - 2026-12-20 #18: Synthetic weather example: Mountain shower: 8.7 C, 91% humidity, 4.3 mm rain.
+- 2026-12-20 #19: Synthetic weather example: Urban evening: 22.1 C, 60% humidity, 0.0 mm rain.
