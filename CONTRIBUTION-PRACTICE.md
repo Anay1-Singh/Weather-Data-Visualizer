@@ -91,3 +91,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-19 #18: Synthetic example: If one of five rows is dropped, four remain for the report.
 - 2026-12-19 #19: Synthetic example: An 8 mm total across two observed dates averages 4 mm per observed date.
 - 2026-12-20 #1: Synthetic weather example: Dry dawn: 9.4 C, 81% humidity, 0.0 mm rain.
+- 2026-12-20 #2: Synthetic weather example: Coastal morning: 23.6 C, 87% humidity, 1.2 mm rain.
