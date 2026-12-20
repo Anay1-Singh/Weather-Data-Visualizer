@@ -101,3 +101,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-20 #9: Synthetic weather example: Windy plateau: 16.5 C, 44% humidity, 0.0 mm rain.
 - 2026-12-20 #10: Synthetic weather example: Humid dusk: 27.8 C, 85% humidity, 0.0 mm rain.
 - 2026-12-20 #11: Synthetic weather example: Rain-band reading: 21.4 C, 97% humidity, 12.6 mm rain.
+- 2026-12-20 #12: Synthetic weather example: Frosty dawn: -1.6 C, 78% humidity, 0.0 mm rain.
