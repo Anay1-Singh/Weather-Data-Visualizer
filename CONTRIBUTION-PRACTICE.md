@@ -105,3 +105,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-20 #13: Synthetic weather example: Post-shower clearing: 19.7 C, 71% humidity, 0.4 mm rain.
 - 2026-12-20 #14: Synthetic weather example: Lakefront morning: 14.6 C, 89% humidity, 0.0 mm rain.
 - 2026-12-20 #15: Synthetic weather example: Warm overnight shower: 26.2 C, 94% humidity, 3.1 mm rain.
+- 2026-12-20 #16: Synthetic weather example: Dry foothills: 18.4 C, 35% humidity, 0.0 mm rain.
