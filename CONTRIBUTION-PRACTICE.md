@@ -94,3 +94,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-20 #2: Synthetic weather example: Coastal morning: 23.6 C, 87% humidity, 1.2 mm rain.
 - 2026-12-20 #3: Synthetic weather example: Highland noon: 13.1 C, 52% humidity, 0.0 mm rain.
 - 2026-12-20 #4: Synthetic weather example: Pre-storm afternoon: 30.7 C, 68% humidity, 0.0 mm rain.
+- 2026-12-20 #5: Synthetic weather example: Cooling shower: 24.3 C, 93% humidity, 5.8 mm rain.
