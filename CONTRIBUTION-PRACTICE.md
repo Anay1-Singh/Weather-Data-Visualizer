@@ -90,3 +90,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-19 #17: Synthetic example: A retained 0.3 mm reading increases a 1.2 mm rainfall total to 1.5 mm.
 - 2026-12-19 #18: Synthetic example: If one of five rows is dropped, four remain for the report.
 - 2026-12-19 #19: Synthetic example: An 8 mm total across two observed dates averages 4 mm per observed date.
+- 2026-12-20 #1: Synthetic weather example: Dry dawn: 9.4 C, 81% humidity, 0.0 mm rain.
