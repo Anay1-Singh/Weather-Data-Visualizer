@@ -119,3 +119,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-21 #5: Synthetic weather example: Steady overnight rain: 18.8 C, 91% humidity, 7.4 mm rain.
 - 2026-12-21 #6: Synthetic weather example: Dry grassland noon: 29.3 C, 29% humidity, 0 mm rain.
 - 2026-12-21 #7: Synthetic weather example: Passing sprinkle: 20.2 C, 74% humidity, 0.3 mm rain.
+- 2026-12-21 #8: Synthetic weather example: Cold valley sunrise: 2.4 C, 82% humidity, 0 mm rain.
