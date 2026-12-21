@@ -113,3 +113,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-20 #21: Synthetic weather example: Thunderstorm reading: 23.1 C, 96% humidity, 18.2 mm rain.
 - 2026-12-20 #22: Synthetic weather example: Clear night: 12.5 C, 64% humidity, 0.0 mm rain.
 - 2026-12-21 #1: Synthetic weather example: Clear foothill dawn: 10.6 C, 68% humidity, 0 mm rain.
+- 2026-12-21 #2: Synthetic weather example: Ridge afternoon: 14.2 C, 46% humidity, 0 mm rain.
