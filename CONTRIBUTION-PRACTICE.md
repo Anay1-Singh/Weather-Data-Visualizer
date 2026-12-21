@@ -127,3 +127,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-21 #13: Synthetic weather example: Overcast highland dawn: 7.1 C, 83% humidity, 0 mm rain.
 - 2026-12-21 #14: Synthetic weather example: Brief evening downpour: 26.3 C, 96% humidity, 15.2 mm rain.
 - 2026-12-21 #15: Synthetic weather example: Post-front clearing: 17.4 C, 59% humidity, 0 mm rain.
+- 2026-12-21 #16: Synthetic weather example: Cool riverside night: 11.8 C, 86% humidity, 0 mm rain.
