@@ -113,6 +113,26 @@ class VisualizerCLI(unittest.TestCase):
         self.assertEqual([row["date"] for row in rows], ["2026-01-01"])
 
 
+    def test_iso_dates_and_local_timestamps_are_retained_in_either_order(self):
+        date_only = "2026-01-01,20,0,55\n"
+        timestamp = "2026-01-01T14:00:00,30,6,60\n"
+        for readings in (date_only + timestamp, timestamp + date_only):
+            with self.subTest(readings=readings):
+                source = self.write_csv(
+                    "date,temp,rain,humidity\n" + readings
+                    + "2026-02-30,99,99,60\n"
+                    + "2026-01-02T01:00:00+05:30,99,99,60\n"
+                )
+                result = self.run_cli(source)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                with (self.output / "weather_cleaned.csv").open(newline="", encoding="utf-8") as out:
+                    rows = list(csv.DictReader(out))
+                self.assertEqual([float(row["temp"]) for row in rows], [20, 30])
+                preview = result.stdout.split("Daily mean temperature (first 5):", 1)[1]
+                self.assertRegex(preview, r"2026-01-01\s+25\.0\b")
+                report = (self.output / "weather_report.txt").read_text(encoding="utf-8")
+                self.assertIn("Rows dropped during cleaning: 2", report)
+
     def test_output_names_cannot_overwrite_input(self):
         self.output.mkdir()
         payload = b"date,temp,rain,humidity\n2026-01-01,20,0,55\n"

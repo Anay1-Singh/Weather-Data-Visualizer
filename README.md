@@ -12,7 +12,7 @@ python -m pip install -r requirements.txt
 
 Use pandas 2.2 or 3.x (pip selects a version compatible with your Python).
 
-Create a file named `weather.csv` in the repository folder. The required columns are `date`, `temp`, `rain`, and `humidity`. Use ISO dates and plain numbers. For a quick test, use the [synthetic sample](weather.example.csv) directly with `--input weather.example.csv`.
+Create a file named `weather.csv` in the repository folder. The required columns are `date`, `temp`, `rain`, and `humidity`. Use ISO dates (`YYYY-MM-DD`) or local ISO timestamps (`YYYY-MM-DDTHH:MM:SS`) and plain numbers. Dates and timestamps can be mixed; timestamps with time-zone offsets or `Z` are dropped rather than shifted to a different day. For a quick test, use the [synthetic sample](weather.example.csv) directly with `--input weather.example.csv`.
 
 From that same folder, run:
 

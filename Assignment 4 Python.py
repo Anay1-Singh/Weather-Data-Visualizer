@@ -45,8 +45,14 @@ print(df.describe(include="all"))
 # ---------- Task 2: Cleaning & Processing ----------
 print("\n=== Task 2: Cleaning & Processing ===")
 
-# Convert date column
-df["date"] = pd.to_datetime(df["date"], errors="coerce")
+# Parse documented ISO dates as local readings, not UTC. Explicitly accept
+# mixed date-only and timestamp rows without guessing from the first row.
+date_text = df["date"].astype("string").str.strip()
+local_iso = date_text.str.fullmatch(
+    r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?:[T ][0-9]{2}:[0-9]{2}(?::[0-9]{2}(?:\.[0-9]{1,9})?)?)?",
+    na=False,
+)
+df["date"] = pd.to_datetime(date_text.where(local_iso), format="ISO8601", errors="coerce")
 
 # Keep only required columns
 df = df[required_columns].copy()
