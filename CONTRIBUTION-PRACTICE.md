@@ -123,3 +123,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-21 #9: Synthetic weather example: Hillside shower: 12.9 C, 89% humidity, 2.8 mm rain.
 - 2026-12-21 #10: Synthetic weather example: Humid shoreline evening: 25.2 C, 88% humidity, 0 mm rain.
 - 2026-12-21 #11: Synthetic weather example: Dry basin sunset: 21.7 C, 32% humidity, 0 mm rain.
+- 2026-12-21 #12: Synthetic weather example: Morning rain front: 15.6 C, 94% humidity, 8.5 mm rain.
