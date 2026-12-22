@@ -136,3 +136,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-22 #3: Synthetic weather example: Morning coastal mist: 21.5 C, 97% humidity, 0 mm rain.
 - 2026-12-22 #4: Synthetic weather example: Valley rain band: 12.8 C, 93% humidity, 6.3 mm rain.
 - 2026-12-22 #5: Synthetic weather example: Dry plateau evening: 18.9 C, 39% humidity, 0 mm rain.
+- 2026-12-22 #6: Synthetic weather example: Urban afternoon shower: 26.7 C, 84% humidity, 3.6 mm rain.
