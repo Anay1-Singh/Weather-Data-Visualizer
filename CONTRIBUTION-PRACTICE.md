@@ -131,3 +131,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-21 #17: Synthetic weather example: Coastal drizzle: 22.5 C, 90% humidity, 0.8 mm rain.
 - 2026-12-21 #18: Synthetic weather example: Dry upland afternoon: 19.5 C, 41% humidity, 0 mm rain.
 - 2026-12-21 #19: Synthetic weather example: Rainy valley dusk: 13.7 C, 97% humidity, 4.9 mm rain.
+- 2026-12-22 #1: Synthetic weather example: Cool hillside sunrise: 8.6 C, 77% humidity, 0 mm rain.
