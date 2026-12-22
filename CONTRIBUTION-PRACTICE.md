@@ -138,3 +138,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-22 #5: Synthetic weather example: Dry plateau evening: 18.9 C, 39% humidity, 0 mm rain.
 - 2026-12-22 #6: Synthetic weather example: Urban afternoon shower: 26.7 C, 84% humidity, 3.6 mm rain.
 - 2026-12-22 #7: Synthetic weather example: Mountain frost: -2.3 C, 81% humidity, 0 mm rain.
+- 2026-12-22 #8: Synthetic weather example: Open field drizzle: 14.5 C, 92% humidity, 0.9 mm rain.
