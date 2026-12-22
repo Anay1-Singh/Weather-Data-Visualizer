@@ -145,3 +145,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-22 #12: Synthetic weather example: Rainy ridge dusk: 9.8 C, 96% humidity, 8.1 mm rain.
 - 2026-12-22 #13: Synthetic weather example: Humid grassland morning: 23.0 C, 89% humidity, 0 mm rain.
 - 2026-12-22 #14: Synthetic weather example: Heat before rain: 32.4 C, 70% humidity, 0 mm rain.
+- 2026-12-22 #15: Synthetic weather example: Steady hillfront rain: 16.8 C, 95% humidity, 10.3 mm rain.
