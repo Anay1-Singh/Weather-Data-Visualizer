@@ -149,3 +149,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-22 #16: Synthetic weather example: Cool wooded afternoon: 17.2 C, 74% humidity, 0 mm rain.
 - 2026-12-22 #17: Synthetic weather example: Overnight coastal squall: 25.1 C, 94% humidity, 13.7 mm rain.
 - 2026-12-22 #18: Synthetic weather example: Clear basin dawn: 6.1 C, 55% humidity, 0 mm rain.
+- 2026-12-22 #19: Synthetic weather example: Post-storm evening: 22.4 C, 80% humidity, 0.2 mm rain.
