@@ -114,6 +114,7 @@ outputs = {
     "cleaned": args.output_dir / "weather_cleaned.csv",
     "report": args.output_dir / "weather_report.txt",
 }
+existing_outputs = []
 for destination in outputs.values():
     try:
         aliases_input = destination.samefile(args.input)
@@ -126,6 +127,13 @@ for destination in outputs.values():
         parser.error(f"output {destination} would overwrite the input CSV; choose another output directory")
     if output_is_directory:
         parser.error(f"output {destination} is a directory; choose another output directory")
+    try:
+        for previous in existing_outputs:
+            if destination.samefile(previous):
+                parser.error(f"outputs {previous} and {destination} refer to the same file; choose another output directory")
+    except OSError as exc:
+        parser.error(f"could not check output path {destination}: {exc.strerror or exc}")
+    existing_outputs.append(destination)
 try:
     args.output_dir.mkdir(parents=True, exist_ok=True)
 except OSError as exc:

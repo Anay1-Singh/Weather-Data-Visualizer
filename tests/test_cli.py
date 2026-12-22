@@ -64,6 +64,25 @@ class VisualizerCLI(unittest.TestCase):
         self.assertEqual(original.read_bytes()[:8], bytes.fromhex("89504e470d0a1a0a"))
         self.assertTrue(blocker.is_file())
 
+    def test_existing_output_aliases_cannot_overwrite_each_other(self):
+        self.output.mkdir()
+        first = self.output / "daily_temperature.png"
+        second = self.output / "weather_report.txt"
+        first.write_bytes(b"keep previous output")
+        try:
+            os.link(first, second)
+        except OSError as exc:
+            self.skipTest(f"Hard links are unavailable: {exc}")
+        result = self.run_cli(ROOT / "weather.example.csv")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("refer to the same file", result.stderr)
+        self.assertIn(str(first), result.stderr)
+        self.assertIn(str(second), result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual(set(self.output.iterdir()), {first, second})
+        self.assertEqual(first.read_bytes(), b"keep previous output")
+        self.assertEqual(second.read_bytes(), b"keep previous output")
+
     def test_output_directory_cannot_be_a_file(self):
         blocked = self.output
         blocked.write_text("keep this file", encoding="utf-8")
