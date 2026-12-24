@@ -173,3 +173,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-24 #21: Synthetic weather example: Dry plateau sunrise: 10.2 C, 31% humidity, 0 mm rain.
 - 2026-12-24 #22: Synthetic weather example: Foggy meadow morning: 6.7 C, 99% humidity, 0 mm rain.
 - 2026-12-24 #23: Synthetic weather example: Overcast riverfront afternoon: 20.5 C, 80% humidity, 1.1 mm rain.
+- 2026-12-24 #24: Synthetic weather example: Brief post-storm drizzle: 23.4 C, 90% humidity, 0.5 mm rain.
