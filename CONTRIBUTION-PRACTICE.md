@@ -161,3 +161,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-24 #9: Synthetic weather example: Mountain valley frost: -3.1 C, 78% humidity, 0 mm rain.
 - 2026-12-24 #10: Synthetic weather example: Light valley drizzle: 10.4 C, 94% humidity, 0.6 mm rain.
 - 2026-12-24 #11: Synthetic weather example: Warm estuary evening: 26.1 C, 87% humidity, 0 mm rain.
+- 2026-12-24 #12: Synthetic weather example: Cloudy upland afternoon: 19.8 C, 67% humidity, 0 mm rain.
