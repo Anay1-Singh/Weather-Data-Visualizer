@@ -163,3 +163,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-24 #11: Synthetic weather example: Warm estuary evening: 26.1 C, 87% humidity, 0 mm rain.
 - 2026-12-24 #12: Synthetic weather example: Cloudy upland afternoon: 19.8 C, 67% humidity, 0 mm rain.
 - 2026-12-24 #13: Synthetic weather example: Cool grassland noon: 17.3 C, 54% humidity, 0 mm rain.
+- 2026-12-24 #14: Synthetic weather example: Passing rain front: 22.9 C, 92% humidity, 4.7 mm rain.
