@@ -155,3 +155,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-24 #3: Synthetic weather example: Dry ridge sunset: 16.6 C, 37% humidity, 0 mm rain.
 - 2026-12-24 #4: Synthetic weather example: Overnight mist: 12.4 C, 98% humidity, 0 mm rain.
 - 2026-12-24 #5: Synthetic weather example: Rainy hillside morning: 18.7 C, 91% humidity, 5.7 mm rain.
+- 2026-12-24 #6: Synthetic weather example: Sunny basin noon: 27.3 C, 32% humidity, 0 mm rain.
