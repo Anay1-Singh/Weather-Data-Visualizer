@@ -223,6 +223,29 @@ class VisualizerCLI(unittest.TestCase):
         self.assertEqual(float(january[2]), 7)
         self.assertEqual(float(winter[2]), 7)
 
+    def test_observed_days_distinguish_coverage_from_readings(self):
+        source = self.write_csv(
+            "date,temp,rain,humidity\n2026-01-01T08:00:00,20,0,55\n"
+            "2026-01-01T14:00:00,22,0,60\n"
+            "2026-02-01,23,99,\n2026-03-03,24,8,61\n"
+        )
+        result = self.run_cli(source)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = (self.output / "weather_report.txt").read_text(encoding="utf-8")
+        self.assertIn("Observed days count distinct local dates", report)
+        monthly = report.split("Monthly stats (all months):", 1)[1].split("Yearly stats:", 1)[0]
+        rows = {line.split()[0]: line.split()[1:] for line in monthly.splitlines()
+                if line.startswith("2026-")}
+        self.assertEqual([tuple(map(int, rows[day][-2:])) for day in
+                          ("2026-01-31", "2026-02-28", "2026-03-31")],
+                         [(2, 1), (0, 0), (1, 1)])
+        self.assertEqual(float(rows["2026-01-31"][4]), 0)
+        self.assertEqual(rows["2026-02-28"][4], "NaN")
+        self.assertEqual(float(rows["2026-03-31"][4]), 8)
+        yearly = report.split("Yearly stats:", 1)[1].split("Grouped by month of year (all years pooled):", 1)[0]
+        year = next(line.split() for line in yearly.splitlines() if line.startswith("2026-12-31"))
+        self.assertEqual(tuple(map(int, year[-2:])), (3, 2))
+
     def test_saved_report_includes_months_beyond_the_console_preview(self):
         source = self.write_csv(
             "date,temp,rain,humidity\n2026-01-01,20,0,55\n"
@@ -241,11 +264,11 @@ class VisualizerCLI(unittest.TestCase):
         self.assertEqual(rows["2026-02-28"][4], "NaN")
         self.assertEqual(float(rows["2026-06-30"][4]), 8)
         self.assertIn("Retained readings count CSV rows after cleaning", report)
-        self.assertEqual([int(rows[day][-1]) for day in
+        self.assertEqual([int(rows[day][-2]) for day in
                           ("2026-01-31", "2026-02-28", "2026-06-30")], [2, 0, 1])
         yearly = report.split("Yearly stats:", 1)[1].split("Grouped by month of year (all years pooled):", 1)[0]
         year = next(line.split() for line in yearly.splitlines() if line.startswith("2026-12-31"))
-        self.assertEqual(int(year[-1]), 3)
+        self.assertEqual(int(year[-2]), 3)
         self.assertEqual(float(year[5]), 8)
 
 

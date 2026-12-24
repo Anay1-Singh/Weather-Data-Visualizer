@@ -84,6 +84,9 @@ daily_mean_temp = df["temp"].resample("D").mean()
 print("\nDaily mean temperature (first 5):")
 print(daily_mean_temp.head())
 
+# Count each local calendar day once, regardless of the number of retained readings.
+observed_days = pd.Series(1, index=df.index.normalize().unique())
+
 # Monthly stats
 monthly_stats = df.resample("ME").agg({
     "temp": ["mean", "min", "max", "std"],
@@ -92,6 +95,7 @@ monthly_stats = df.resample("ME").agg({
 })
 monthly_stats[("rain", "sum")] = df["rain"].resample("ME").sum(min_count=1)
 monthly_stats[("retained", "readings")] = df.resample("ME").size()
+monthly_stats[("observed", "days")] = observed_days.resample("ME").sum()
 print("\nMonthly stats (first 5):")
 print(monthly_stats.head())
 
@@ -103,6 +107,7 @@ yearly_stats = df.resample("YE").agg({
 })
 yearly_stats[("rain", "sum")] = df["rain"].resample("YE").sum(min_count=1)
 yearly_stats[("retained", "readings")] = df.resample("YE").size()
+yearly_stats[("observed", "days")] = observed_days.resample("YE").sum()
 print("\nYearly stats:")
 print(yearly_stats)
 
@@ -251,6 +256,7 @@ with (outputs["report"]).open("w", encoding="utf-8") as f:
             "values in any required column are excluded.\n\n")
 
     f.write("Retained readings count CSV rows after cleaning, not distinct days.\n")
+    f.write("Observed days count distinct local dates with at least one retained reading.\n")
     f.write("No observations: NaN rainfall totals indicate missing data, not zero.\n\n")
     f.write("Monthly stats (all months):\n")
     f.write(monthly_stats.to_string() + "\n\n")
