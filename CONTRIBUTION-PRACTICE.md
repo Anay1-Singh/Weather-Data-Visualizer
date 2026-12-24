@@ -151,3 +151,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-22 #18: Synthetic weather example: Clear basin dawn: 6.1 C, 55% humidity, 0 mm rain.
 - 2026-12-22 #19: Synthetic weather example: Post-storm evening: 22.4 C, 80% humidity, 0.2 mm rain.
 - 2026-12-24 #1: Synthetic weather example: Cold clear dawn: 3.8 C, 73% humidity, 0 mm rain.
+- 2026-12-24 #2: Synthetic weather example: Cloudy coastal noon: 23.1 C, 85% humidity, 0.4 mm rain.
