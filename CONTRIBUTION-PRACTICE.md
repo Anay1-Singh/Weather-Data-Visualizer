@@ -158,3 +158,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-24 #6: Synthetic weather example: Sunny basin noon: 27.3 C, 32% humidity, 0 mm rain.
 - 2026-12-24 #7: Synthetic weather example: Forest clearing dusk: 15.6 C, 83% humidity, 0 mm rain.
 - 2026-12-24 #8: Synthetic weather example: Strong afternoon shower: 25.2 C, 95% humidity, 14.1 mm rain.
+- 2026-12-24 #9: Synthetic weather example: Mountain valley frost: -3.1 C, 78% humidity, 0 mm rain.
