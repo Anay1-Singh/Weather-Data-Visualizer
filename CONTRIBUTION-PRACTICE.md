@@ -167,3 +167,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-24 #15: Synthetic weather example: Dry urban dawn: 13.5 C, 48% humidity, 0 mm rain.
 - 2026-12-24 #16: Synthetic weather example: Highland downpour: 11.1 C, 96% humidity, 10.8 mm rain.
 - 2026-12-24 #17: Synthetic weather example: Warm inland dusk: 29.7 C, 47% humidity, 0 mm rain.
+- 2026-12-24 #18: Synthetic weather example: Lakeside early shower: 18.2 C, 89% humidity, 2.2 mm rain.
