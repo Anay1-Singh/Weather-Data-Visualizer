@@ -169,3 +169,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-24 #17: Synthetic weather example: Warm inland dusk: 29.7 C, 47% humidity, 0 mm rain.
 - 2026-12-24 #18: Synthetic weather example: Lakeside early shower: 18.2 C, 89% humidity, 2.2 mm rain.
 - 2026-12-24 #19: Synthetic weather example: Clear foothill night: 7.6 C, 71% humidity, 0 mm rain.
+- 2026-12-24 #20: Synthetic weather example: Coastal midnight rain: 24.8 C, 96% humidity, 9.5 mm rain.
