@@ -182,3 +182,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-26 #6: Synthetic weather example: Cold mountain clearing: -1.6 C, 72% humidity, 0 mm rain.
 - 2026-12-26 #7: Synthetic weather example: Humid riverside morning: 19.7 C, 91% humidity, 0 mm rain.
 - 2026-12-26 #8: Synthetic weather example: Moderate urban rain: 21.5 C, 97% humidity, 6.4 mm rain.
+- 2026-12-26 #9: Synthetic weather example: Clear plateau night: 8.3 C, 46% humidity, 0 mm rain.
