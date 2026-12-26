@@ -122,6 +122,8 @@ outputs = {
 existing_outputs = []
 for destination in outputs.values():
     try:
+        if destination.is_symlink() and not destination.exists():
+            parser.error(f"output {destination} is a dangling symbolic link; choose another output directory")
         aliases_input = destination.samefile(args.input)
         output_is_directory = destination.is_dir()
     except (FileNotFoundError, NotADirectoryError):

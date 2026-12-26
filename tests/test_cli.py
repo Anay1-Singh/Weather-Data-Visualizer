@@ -83,6 +83,26 @@ class VisualizerCLI(unittest.TestCase):
         self.assertEqual(first.read_bytes(), b"keep previous output")
         self.assertEqual(second.read_bytes(), b"keep previous output")
 
+    def test_dangling_output_symlink_is_rejected_before_writes(self):
+        self.output.mkdir()
+        original = self.output / "daily_temperature.png"
+        original.write_bytes(b"keep previous output")
+        target = self.work / "unexpected-report.txt"
+        alias = self.output / "weather_report.txt"
+        try:
+            alias.symlink_to(target)
+        except OSError as exc:
+            self.skipTest(f"Symbolic links are unavailable: {exc}")
+        result = self.run_cli(ROOT / "weather.example.csv")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("dangling symbolic link", result.stderr)
+        self.assertIn(str(alias), result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual(set(self.output.iterdir()), {original, alias})
+        self.assertEqual(original.read_bytes(), b"keep previous output")
+        self.assertTrue(alias.is_symlink())
+        self.assertFalse(target.exists())
+
     def test_output_directory_cannot_be_a_file(self):
         blocked = self.output
         blocked.write_text("keep this file", encoding="utf-8")
