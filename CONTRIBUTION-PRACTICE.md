@@ -178,3 +178,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-26 #2: Synthetic weather example: Fog over a meadow at sunrise: 5.4 C, 99% humidity, 0 mm rain.
 - 2026-12-26 #3: Synthetic weather example: Cloudy coastal afternoon: 24.3 C, 84% humidity, 1.2 mm rain.
 - 2026-12-26 #4: Synthetic weather example: Dry inland noon: 28.6 C, 33% humidity, 0 mm rain.
+- 2026-12-26 #5: Synthetic weather example: Light evening hillside drizzle: 13.9 C, 93% humidity, 0.7 mm rain.
