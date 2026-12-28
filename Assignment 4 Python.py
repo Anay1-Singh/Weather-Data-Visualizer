@@ -62,6 +62,10 @@ for column in ("temp", "rain", "humidity"):
     readings = pd.to_numeric(df[column], errors="coerce")
     df[column] = readings.where(np.isfinite(readings))
 
+# Rainfall amounts cannot be negative; relative humidity is a percentage.
+df["rain"] = df["rain"].where(df["rain"] >= 0)
+df["humidity"] = df["humidity"].where(df["humidity"].between(0, 100))
+
 # Drop rows with missing values
 df = df.dropna()
 

@@ -20,7 +20,7 @@ From that same folder, run:
 python "Assignment 4 Python.py"
 ```
 
-On Windows, you can replace `python` with `py` if needed. The script drops rows with invalid dates, invalid numeric readings, or missing required values.
+On Windows, you can replace `python` with `py` if needed. The script drops rows with invalid dates, invalid numeric readings, or missing required values. Rainfall must be nonnegative and relative humidity must be a percentage from 0 to 100 inclusive. Negative temperatures are allowed.
 
 ## Output
 

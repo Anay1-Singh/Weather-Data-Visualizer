@@ -152,6 +152,25 @@ class VisualizerCLI(unittest.TestCase):
         self.assertEqual([row["date"] for row in rows], ["2026-01-01"])
 
 
+    def test_nonphysical_rain_and_humidity_are_dropped(self):
+        source = self.write_csv(
+            "date,temp,rain,humidity\n"
+            "2026-01-01,-5,0,0\n"
+            "2026-01-02,20,3,100\n"
+            "2026-01-03,21,-1,50\n"
+            "2026-01-04,22,50,-0.1\n"
+            "2026-01-05,23,50,100.1\n"
+        )
+        result = self.run_cli(source)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with (self.output / "weather_cleaned.csv").open(newline="", encoding="utf-8") as out:
+            rows = list(csv.DictReader(out))
+        self.assertEqual([float(row["temp"]) for row in rows], [-5, 20])
+        self.assertEqual([float(row["humidity"]) for row in rows], [0, 100])
+        self.assertEqual(sum(float(row["rain"]) for row in rows), 3)
+        report = (self.output / "weather_report.txt").read_text(encoding="utf-8")
+        self.assertIn("Rows dropped during cleaning: 3", report)
+
     def test_iso_dates_and_local_timestamps_are_retained_in_either_order(self):
         date_only = "2026-01-01,20,0,55\n"
         timestamp = "2026-01-01T14:00:00,30,6,60\n"
