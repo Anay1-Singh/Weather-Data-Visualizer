@@ -189,3 +189,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-28 #4: Synthetic weather example: A row with humidity 100.2% is outside the allowed range even when temperature and rain are plausible.
 - 2026-12-28 #5: Synthetic weather example: A 5 C reading with rainfall -0.4 mm has an invalid rainfall amount.
 - 2026-12-28 #6: Synthetic weather example: A reading at 18 C, 1.25 mm rain and 0% humidity demonstrates the inclusive lower humidity bound.
+- 2026-12-28 #7: Synthetic weather example: Two local readings of 13 C and 17 C yield a daily mean of 15 C when both are retained.
