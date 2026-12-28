@@ -184,3 +184,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-26 #8: Synthetic weather example: Moderate urban rain: 21.5 C, 97% humidity, 6.4 mm rain.
 - 2026-12-26 #9: Synthetic weather example: Clear plateau night: 8.3 C, 46% humidity, 0 mm rain.
 - 2026-12-28 #1: Synthetic weather example: At dawn, temperature -2 C, rain 0 mm and humidity 98% are valid boundary-adjacent readings.
+- 2026-12-28 #2: Synthetic weather example: An afternoon temperature of 26 C with humidity exactly 100% stays within the allowed humidity range.
