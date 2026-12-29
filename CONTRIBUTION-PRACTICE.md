@@ -195,3 +195,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-29 #1: Synthetic weather example: For equal one-hour intervals, rain amounts 0.5, 1.0 and 0 mm give a three-hour total of 1.5 mm.
 - 2026-12-29 #2: Synthetic weather example: Two cumulative rain gauge readings 5 and 7 mm differ by 2 mm; the raw totals should not be added.
 - 2026-12-29 #3: Synthetic weather example: Three temperature readings of 14, 16 and 18 C on one date have a mean of 16 C.
+- 2026-12-29 #4: Synthetic weather example: If one day has two 20 C readings and the next has one 26 C reading, the reading-weighted mean is 22 C, not 23 C.
