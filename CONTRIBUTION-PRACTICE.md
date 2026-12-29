@@ -200,3 +200,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-29 #6: Synthetic weather example: A late December reading and an early January reading fall in different years but both in the fixed Winter group.
 - 2026-12-29 #7: Synthetic weather example: A September reading belongs to the fixed Autumn group even in a location with a different local seasonal pattern.
 - 2026-12-29 #8: Synthetic weather example: A sample observed on two dates with three readings on the first and one on the second has four readings and two observed days.
+- 2026-12-29 #9: Synthetic weather example: Two January rainfall amounts of 1.2 mm and 0.8 mm from different years sum to 2 mm in the pooled January group.
