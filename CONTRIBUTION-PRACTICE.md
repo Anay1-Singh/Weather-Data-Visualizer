@@ -198,3 +198,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-29 #4: Synthetic weather example: If one day has two 20 C readings and the next has one 26 C reading, the reading-weighted mean is 22 C, not 23 C.
 - 2026-12-29 #5: Synthetic weather example: Two retained humidity readings of 35% and 65% have a mean of 50%.
 - 2026-12-29 #6: Synthetic weather example: A late December reading and an early January reading fall in different years but both in the fixed Winter group.
+- 2026-12-29 #7: Synthetic weather example: A September reading belongs to the fixed Autumn group even in a location with a different local seasonal pattern.
