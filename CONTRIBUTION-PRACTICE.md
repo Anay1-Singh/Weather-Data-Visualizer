@@ -192,3 +192,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-28 #7: Synthetic weather example: Two local readings of 13 C and 17 C yield a daily mean of 15 C when both are retained.
 - 2026-12-28 #8: Synthetic weather example: Three valid synthetic rainfall readings of 0, 2 and 1.5 mm sum to 3.5 mm.
 - 2026-12-28 #9: Synthetic weather example: A month with no retained readings has unknown rainfall, unlike a month with a retained zero-rain observation.
+- 2026-12-29 #1: Synthetic weather example: For equal one-hour intervals, rain amounts 0.5, 1.0 and 0 mm give a three-hour total of 1.5 mm.
