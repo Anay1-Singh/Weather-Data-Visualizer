@@ -22,6 +22,13 @@ python "Assignment 4 Python.py"
 
 On Windows, you can replace `python` with `py` if needed. The script drops rows with invalid dates, invalid numeric readings, or missing required values. Rainfall must be nonnegative and relative humidity must be a percentage from 0 to 100 inclusive. Negative temperatures are allowed.
 
+## Interpreting the summaries
+
+Use consistent temperature and rainfall units throughout the CSV; the script does not convert units. Enter rainfall as an amount for each non-overlapping observation interval, not a cumulative gauge total, because the report adds retained rainfall readings together.
+
+Daily mean temperatures average readings on each local date. Monthly and yearly temperature and humidity means average individual retained readings, not daily averages; a day with more readings has more weight. The month-of-year and season tables pool observations across years. Seasons use fixed month groups (December-February, March-May, June-August and September-November), not a location-specific monsoon or climate classification.
+
+
 ## Output
 
 - `daily_temperature.png`: average temperature per day, with gaps where no readings exist
