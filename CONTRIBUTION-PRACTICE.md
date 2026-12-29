@@ -194,3 +194,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-28 #9: Synthetic weather example: A month with no retained readings has unknown rainfall, unlike a month with a retained zero-rain observation.
 - 2026-12-29 #1: Synthetic weather example: For equal one-hour intervals, rain amounts 0.5, 1.0 and 0 mm give a three-hour total of 1.5 mm.
 - 2026-12-29 #2: Synthetic weather example: Two cumulative rain gauge readings 5 and 7 mm differ by 2 mm; the raw totals should not be added.
+- 2026-12-29 #3: Synthetic weather example: Three temperature readings of 14, 16 and 18 C on one date have a mean of 16 C.
