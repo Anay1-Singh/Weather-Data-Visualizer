@@ -202,3 +202,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-29 #8: Synthetic weather example: A sample observed on two dates with three readings on the first and one on the second has four readings and two observed days.
 - 2026-12-29 #9: Synthetic weather example: Two January rainfall amounts of 1.2 mm and 0.8 mm from different years sum to 2 mm in the pooled January group.
 - 2026-12-30 #1: Synthetic weather example: An observation at 23:50 on April 30 and one at 00:10 on May 1 count toward different local dates and calendar months.
+- 2026-12-30 #2: Synthetic weather example: February 29, 2028 is a valid leap-day date; February 29, 2027 is not.
