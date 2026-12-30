@@ -205,3 +205,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-30 #2: Synthetic weather example: February 29, 2028 is a valid leap-day date; February 29, 2027 is not.
 - 2026-12-30 #3: Synthetic weather example: A missing June 12 temperature should appear as a gap between observed June 11 and June 13 in the daily mean chart.
 - 2026-12-30 #4: Synthetic weather example: A temperature of 9 C at 06:00 and 21 C at 15:00 have a range of 12 C.
+- 2026-12-30 #5: Synthetic weather example: If rainfall is measured in millimeters, 0.1 cm equals 1 mm after unit conversion before entering the CSV.
