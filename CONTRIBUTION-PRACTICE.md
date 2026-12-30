@@ -206,3 +206,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-30 #3: Synthetic weather example: A missing June 12 temperature should appear as a gap between observed June 11 and June 13 in the daily mean chart.
 - 2026-12-30 #4: Synthetic weather example: A temperature of 9 C at 06:00 and 21 C at 15:00 have a range of 12 C.
 - 2026-12-30 #5: Synthetic weather example: If rainfall is measured in millimeters, 0.1 cm equals 1 mm after unit conversion before entering the CSV.
+- 2026-12-30 #6: Synthetic weather example: A weather station with 8 mm over one interval and 4 mm over the next records 12 mm total for those non-overlapping intervals.
