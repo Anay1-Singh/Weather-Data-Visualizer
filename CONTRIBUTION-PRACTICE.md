@@ -209,3 +209,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-30 #6: Synthetic weather example: A weather station with 8 mm over one interval and 4 mm over the next records 12 mm total for those non-overlapping intervals.
 - 2026-12-30 #7: Synthetic weather example: Three humidity readings of 20%, 70% and 90% span 70 percentage points.
 - 2026-12-30 #8: Synthetic weather example: A local timestamp at 23:59 on December 31 counts in the ending year, while midnight January 1 counts in the new year.
+- 2026-12-30 #9: Synthetic weather example: Two records at the same timestamp may represent separate observations or duplicates; verify their source before summing rainfall.
