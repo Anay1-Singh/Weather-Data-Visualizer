@@ -220,3 +220,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-31 #7: Synthetic weather example: Two observed dates in a 365-day year represent roughly 0.55% observed-day coverage.
 - 2026-12-31 #8: Synthetic weather example: A single humidity reading of 82% is a valid mean for its one-row group but gives no estimate of within-group variation.
 - 2026-12-31 #9: Synthetic weather example: Rainfall totals of 6 mm and 9 mm for two observed months sum to 15 mm, not a full-year estimate when other months are unobserved.
+- 2026-12-31 #10: Synthetic weather example: A timestamp written with an explicit UTC offset needs deliberate local-time conversion before inclusion in a local-calendar CSV.
