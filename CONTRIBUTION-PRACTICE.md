@@ -213,3 +213,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-30 #10: Synthetic weather example: When one of four source rows lacks a required humidity value, three valid rows remain if every other field passes validation.
 - 2026-12-31 #1: Synthetic weather example: A fully observed 31-day month with one retained reading per day has 31 observed days and 31 retained readings.
 - 2026-12-31 #2: Synthetic weather example: A 31-day month with 15 observed dates has observed-day coverage of 15/31, approximately 48.4%.
+- 2026-12-31 #3: Synthetic weather example: One recorded 4 mm rainfall interval does not establish the rainfall total for an otherwise unobserved week.
