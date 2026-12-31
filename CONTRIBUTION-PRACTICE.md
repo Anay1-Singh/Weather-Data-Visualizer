@@ -214,3 +214,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-31 #1: Synthetic weather example: A fully observed 31-day month with one retained reading per day has 31 observed days and 31 retained readings.
 - 2026-12-31 #2: Synthetic weather example: A 31-day month with 15 observed dates has observed-day coverage of 15/31, approximately 48.4%.
 - 2026-12-31 #3: Synthetic weather example: One recorded 4 mm rainfall interval does not establish the rainfall total for an otherwise unobserved week.
+- 2026-12-31 #4: Synthetic weather example: A cold-day temperature of -3 C and an afternoon value of 5 C average to 1 C.
