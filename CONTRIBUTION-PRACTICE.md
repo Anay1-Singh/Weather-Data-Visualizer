@@ -218,3 +218,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-31 #5: Synthetic weather example: A year with observations only in January and December has ten intervening months with no observed days.
 - 2026-12-31 #6: Synthetic weather example: A 2 mm interval on December 31 and a 3 mm interval on January 1 belong to separate annual totals.
 - 2026-12-31 #7: Synthetic weather example: Two observed dates in a 365-day year represent roughly 0.55% observed-day coverage.
+- 2026-12-31 #8: Synthetic weather example: A single humidity reading of 82% is a valid mean for its one-row group but gives no estimate of within-group variation.
