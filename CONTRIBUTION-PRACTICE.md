@@ -211,3 +211,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-30 #8: Synthetic weather example: A local timestamp at 23:59 on December 31 counts in the ending year, while midnight January 1 counts in the new year.
 - 2026-12-30 #9: Synthetic weather example: Two records at the same timestamp may represent separate observations or duplicates; verify their source before summing rainfall.
 - 2026-12-30 #10: Synthetic weather example: When one of four source rows lacks a required humidity value, three valid rows remain if every other field passes validation.
+- 2026-12-31 #1: Synthetic weather example: A fully observed 31-day month with one retained reading per day has 31 observed days and 31 retained readings.
