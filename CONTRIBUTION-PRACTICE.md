@@ -215,3 +215,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-31 #2: Synthetic weather example: A 31-day month with 15 observed dates has observed-day coverage of 15/31, approximately 48.4%.
 - 2026-12-31 #3: Synthetic weather example: One recorded 4 mm rainfall interval does not establish the rainfall total for an otherwise unobserved week.
 - 2026-12-31 #4: Synthetic weather example: A cold-day temperature of -3 C and an afternoon value of 5 C average to 1 C.
+- 2026-12-31 #5: Synthetic weather example: A year with observations only in January and December has ten intervening months with no observed days.
