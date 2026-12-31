@@ -216,3 +216,4 @@ Synthetic weather examples for practice. The application does not read this file
 - 2026-12-31 #3: Synthetic weather example: One recorded 4 mm rainfall interval does not establish the rainfall total for an otherwise unobserved week.
 - 2026-12-31 #4: Synthetic weather example: A cold-day temperature of -3 C and an afternoon value of 5 C average to 1 C.
 - 2026-12-31 #5: Synthetic weather example: A year with observations only in January and December has ten intervening months with no observed days.
+- 2026-12-31 #6: Synthetic weather example: A 2 mm interval on December 31 and a 3 mm interval on January 1 belong to separate annual totals.
